@@ -631,6 +631,21 @@ nav, section, footer { position: relative; z-index: 2; }
 }
 .project-card:hover .project-link { color: var(--cyan); }
 
+.project-footer .project-link {
+  display: inline-block;
+  padding: 0.3rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  transition: var(--transition);
+}
+
+.project-footer .project-link:hover {
+  border-color: var(--green-dim);
+  transform: translateY(-4px);
+  box-shadow: 0 8px 30px rgba(0,255,136,0.08);
+  color: var(--cyan);
+}
+
 @media (max-width: 680px) {
   .projects-grid { grid-template-columns: 1fr; }
 }
