@@ -374,7 +374,15 @@ function checkWins() {
           print('sending...');
           fetch('https://formspree.io/f/mnjodbwo', { method: 'POST', headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
             body: JSON.stringify({ name: msg.name, email: msg.email, message: msg.message, _subject: 'Portfolio message from ' + msg.name }) })
-            .then(function (r) { print(r.ok ? '<span class="ok">sent.</span> Thanks, ' + esc(msg.name) + '. I will reply by email.' : '<span class="er">sending failed (' + r.status + ').</span> Message me on <a class="lnk" href="https://linkedin.com/in/george-nadejde" target="_blank" rel="noopener">LinkedIn</a> instead.'); })
+            .then(function (r) {
+              if (r.ok) return print('<span class="ok">sent.</span> Thanks, ' + esc(msg.name) + '. I will reply by email.');
+              // Formspree refuses script submissions while its captcha is on; a plain form post goes through the captcha page instead.
+              print('one more step: confirm you are human on the next page.');
+              var f = document.createElement('form'); f.method = 'POST'; f.action = 'https://formspree.io/f/mnjodbwo';
+              ['name', 'email', 'message'].forEach(function (k) { var i = document.createElement('input'); i.type = 'hidden'; i.name = k; i.value = msg[k]; f.appendChild(i); });
+              var s = document.createElement('input'); s.type = 'hidden'; s.name = '_subject'; s.value = 'Portfolio message from ' + msg.name; f.appendChild(s);
+              document.body.appendChild(f); setTimeout(function () { f.submit(); }, 1200);
+            })
             .catch(function () { print('<span class="er">could not reach the mail service.</span> Message me on <a class="lnk" href="https://linkedin.com/in/george-nadejde" target="_blank" rel="noopener">LinkedIn</a> instead.'); });
           return;
         }
