@@ -1,742 +1,417 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>George Nădejde · Cyber Security</title>
-  <meta name="description" content="Aspiring Cyber Security Professional — George Nădejde. MSc Cyber Security at Radboud University. Penetration testing, reverse engineering, forensics." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,600;0,700;1,300&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>George Nădejde: offensive and defensive security</title>
+<meta name="description" content="Cyber security MSc student at Radboud University working on both sides of security, from web applications to hardware. Thesis on maritime security at Bureau Veritas Cybersecurity.">
+<meta name="theme-color" content="#0d0b10">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600&family=IBM+Plex+Sans:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<!-- flag 1 of 3: RkxBR3t2aWV3X3NvdXJjZV9pc19yZWNvbn0= -->
+<link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-<!-- Scanline overlay -->
-<div class="scanlines"></div>
-
-<!-- Background grid -->
-<div class="bg-grid"></div>
-
-<!-- Floating particles -->
-<canvas id="particles-canvas"></canvas>
-
-<!-- ===== NAVIGATION ===== -->
-<nav id="navbar">
-  <div class="nav-inner">
-    <a href="#hero" class="nav-logo">
-      <span class="prompt">~/george</span><span class="cursor-blink">_</span>
-    </a>
-    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
-      <span></span><span></span><span></span>
-    </button>
-    <ul class="nav-links" id="navLinks">
-      <li><a href="#about" class="nav-link"><span class="cmd-prefix">./</span>about</a></li>
-      <li><a href="#experience" class="nav-link"><span class="cmd-prefix">./</span>experience</a></li>
-      <li><a href="#skills" class="nav-link"><span class="cmd-prefix">./</span>skills</a></li>
-      <li><a href="#projects" class="nav-link"><span class="cmd-prefix">./</span>projects</a></li>
-      <li><a href="#education" class="nav-link"><span class="cmd-prefix">./</span>education</a></li>
-      <li><a href="#contact" class="nav-link"><span class="cmd-prefix">./</span>contact</a></li>
+<nav class="nav" aria-label="Main">
+  <div class="in">
+    <a class="logo" href="#boot"><span class="ps">~/</span>george</a>
+    <button class="menu" id="menu" aria-expanded="false" aria-controls="links">menu</button>
+    <ul class="links" id="links">
+      <li><a href="#thesis" data-for="thesis">thesis</a></li>
+      <li><a href="#forensics" data-for="forensics">forensics</a></li>
+      <li><a href="#hardware" data-for="hardware">hardware</a></li>
+      <li><a href="#stack" data-for="stack">skills</a></li>
+      <li><a href="#record" data-for="record">record</a></li>
+      <li><a href="#projects" data-for="projects">projects</a></li>
+      <li><a href="#chains" data-for="chains">writeups</a></li>
+      <li><a href="#contact" data-for="contact">contact</a></li>
     </ul>
   </div>
+  <i class="pgline" aria-hidden="true"></i>
 </nav>
 
-<!-- ===== HERO ===== -->
-<section id="hero">
-  <div class="hero-terminal">
-    <div class="terminal-bar">
-      <span class="dot dot-red"></span>
-      <span class="dot dot-yellow"></span>
-      <span class="dot dot-green"></span>
-      <span class="terminal-title">george@kali:~$</span>
-    </div>
-    <div class="terminal-body">
-      <div class="terminal-line" data-delay="0">
-        <span class="t-prompt">george@kali:~$</span>
-        <span class="t-cmd typewriter" data-text="whoami"></span>
-      </div>
-      <div class="terminal-output" data-delay="800">
-        <!-- generate ascii art 
-         using https://patorjk.com/software/taag/#p=display&f=Graffiti&t=Type+Something+&x=none&v=4&h=4&w=80&we=false -->
-     <pre class="hero-ascii">   ____                             _   _           _       _     _      
-  / ___| ___  ___  _ __ __ _  ___  | \ | | __ _  __| | ___ (_) __| | ___ 
+<main>
+<!-- ===== boot ===== -->
+<section class="chapter" id="boot" style="--len: 3.8" aria-label="Introduction">
+  <div class="stage">
+    <div class="bg always"><img src="assets/img/lab.webp" alt="" fetchpriority="high"><div class="tint"></div></div>
+    <div class="shade"></div>
+    <div class="term bootterm" aria-label="Terminal: man george">
+      <div class="tbar"><i></i><i></i><i></i><span>george@kali: ~</span></div>
+      <div class="tbody">
+        <div class="pre">Kali GNU/Linux Rolling kali tty1</div>
+        <div class="pre">kali login: george</div>
+        <div class="pre">Password:</div>
+        <div class="pre" id="lastlogin">Last login: today from 10.10.14.7</div>
+        <div class="cmdl" style="margin-top:12px"><span class="ps">george@kali:~$</span> <span id="typed" style="color:var(--t1)">man george</span></div>
+        <div id="manpage">
+<pre class="ascii" aria-label="George Nadejde">   ____                             _   _           _       _     _
+  / ___| ___  ___  _ __ __ _  ___  | \ | | __ _  __| | ___ (_) __| | ___
  | |  _ / _ \/ _ \| '__/ _` |/ _ \ |  \| |/ _` |/ _` |/ _ \| |/ _` |/ _ \
  | |_| |  __/ (_) | | | (_| |  __/ | |\  | (_| | (_| |  __/| | (_| |  __/
   \____|\___|\___/|_|  \__, |\___| |_| \_|\__,_|\__,_|\___|/ |\__,_|\___|
-                       |___/                             |__/            </pre>
-        <p class="hero-title">Cyber Security Professional</p>
+                       |___/                             |__/</pre>
+          <div class="h">NAME</div>
+          <div class="ind">george – offensive and defensive security, MSc at Radboud University</div>
+          <div class="h">SYNOPSIS</div>
+          <div class="ind">george [<a href="#thesis">--thesis</a>] [<a href="#forensics">--forensics</a>] [<a href="#hardware">--hardware</a>] [<a href="#stack">--skills</a>] [<a href="#contact">--contact</a>]</div>
+          <div class="h">STATUS</div>
+          <div class="ind st"><span class="dot">●</span> open to roles, based in Nijmegen, <span class="hl">top 1% on TryHackMe</span> and top 150 in the Netherlands</div>
+        </div>
+        <div class="pager"><span>Manual page george(1) line 1</span><span>scroll to continue</span></div>
       </div>
-      <div class="terminal-line" data-delay="1200">
-        <span class="t-prompt">george@kali:~$</span>
-        <span class="t-cmd typewriter" data-text="cat mission.txt"></span>
+    </div>
+    <div class="in scene">
+      <div class="statement">
+        <h1 class="title">Offensive and defensive security<br><span class="hl">from web apps to silicon</span></h1>
+        <p class="sub">George Nădejde, MSc Cyber Security at Radboud University. Writing my thesis on maritime security at Bureau Veritas Cybersecurity. Based in Nijmegen.</p>
       </div>
-      <div class="terminal-output" data-delay="2100">
-        <p class="hero-quote">"Protecting the Digital World — One System at a Time"</p>
+    </div>
+    <div class="pbar"><i></i></div>
+  </div>
+</section>
+
+<!-- ===== thesis ===== -->
+<section class="chapter" id="thesis" data-beats="3" style="--len: 3.6" aria-labelledby="thesis-h">
+  <div class="stage">
+    <div class="bg" data-b="0"><img src="assets/img/ship.webp" alt="A container ship at a harbour quay under gantry cranes" loading="lazy"><div class="tint"></div></div>
+    <div class="bg" data-b="1"><img src="assets/img/sdr.webp" alt="The inside of a software-defined radio" loading="lazy"><div class="tint"></div></div>
+    <div class="bg" data-b="2"><img src="assets/img/pcb.webp" alt="Close-up of a printed circuit board" loading="lazy"><div class="tint"></div></div>
+    <div class="shade"></div>
+    <div class="in scene">
+      <div class="copy">
+        <p class="cmd" data-at="0.02"><span class="ps">george@kali:~$</span> <span class="c">cd ~/thesis</span></p>
+        <h2 class="title" id="thesis-h">Maritime <span class="hl">security</span></h2>
+        <p class="meta"><b>Master's thesis</b>, Bureau Veritas Cybersecurity and Radboud University, Sep 2026 to Feb 2027, in progress</p>
+        <div class="beats">
+          <p class="beat" data-b="0">Ships share their identity and position over AIS, a radio system designed long before security was a concern.</p>
+          <p class="beat" data-b="1">My thesis evaluates how commercial AIS equipment holds up when it is tested the way an attacker would.</p>
+          <p class="beat" data-b="2">The work spans radio, embedded hardware and software. Results follow once the thesis is published.</p>
+        </div>
+        <div class="dots" aria-hidden="true"><i data-b="0"></i><i data-b="1"></i><i data-b="2"></i></div>
+        <p class="skline">radio, security testing, embedded systems, Python</p>
       </div>
-      <div class="terminal-line" data-delay="2600">
-        <span class="t-prompt">george@kali:~$</span>
-        <span class="t-cmd typewriter" data-text="locate --me"></span>
+      <div class="term" aria-label="Skills used in the thesis">
+        <div class="tbar"><i></i><i></i><i></i><span>skills.log</span></div>
+        <div class="tbody">
+          <div class="ln" data-at="0.10"><b>[+]</b> <em>radio</em>      software-defined radio</div>
+          <div class="ln" data-at="0.30"><b>[+]</b> <em>protocols</em>  maritime communication</div>
+          <div class="ln" data-at="0.50"><b>[+]</b> <em>testing</em>    black-box security evaluation</div>
+          <div class="ln" data-at="0.70"><b>[+]</b> <em>embedded</em>   hardware and firmware analysis</div>
+          <div class="ln" data-at="0.85"><b>[+]</b> <em>tooling</em>    Python</div>
+        </div>
       </div>
-      <div class="terminal-output" data-delay="3400">
-        <p><span class="t-key">location</span> <span class="t-val">Nijmegen, Netherlands</span></p>
-        <p><span class="t-key">status  </span> <span class="t-val status-open">OPEN TO OPPORTUNITIES</span></p>
-        <p><span class="t-key">current </span> <span class="t-val">MSc Cyber Security @ Radboud University</span></p>
+    </div>
+    <div class="pbar"><i></i></div>
+  </div>
+</section>
+
+<!-- ===== forensics ===== -->
+<section class="chapter" id="forensics" data-beats="2" style="--len: 2.6" aria-labelledby="forensics-h">
+  <div class="stage">
+    <div class="bg always"><img src="assets/img/car.webp" alt="A car's infotainment screen" loading="lazy"><div class="tint"></div></div>
+    <div class="shade"></div>
+    <div class="in scene">
+      <div class="copy">
+        <p class="cmd" data-at="0.02"><span class="ps">george@kali:~$</span> <span class="c">cd ~/forensics</span></p>
+        <h2 class="title" id="forensics-h">What the car <span class="hl">remembers</span></h2>
+        <p class="meta"><b>Intern, Digital and Biometric Traces</b>, Netherlands Forensic Institute, Sep 2025 to Feb 2026</p>
+        <div class="beats">
+          <p class="beat" data-b="0">Android Auto and Apple CarPlay connect a phone to the car's infotainment unit. I researched which digital traces that leaves behind in the car.</p>
+          <p class="beat" data-b="1">The work combined automotive security with forensic analysis, with Ghidra and Frida to look inside the software.</p>
+        </div>
+        <div class="dots" aria-hidden="true"><i data-b="0"></i><i data-b="1"></i></div>
+        <p class="skline">forensics, reverse engineering, automotive</p>
       </div>
-      <div class="terminal-line blink-line" data-delay="3900">
-        <span class="t-prompt">george@kali:~$</span>
-        <span class="cursor-blink">█</span>
+      <div class="term" aria-label="Skills used at the Netherlands Forensic Institute">
+        <div class="tbar"><i></i><i></i><i></i><span>skills.log</span></div>
+        <div class="tbody">
+          <div class="ln" data-at="0.15"><b>[+]</b> <em>forensics</em>  digital traces, evidence</div>
+          <div class="ln" data-at="0.35"><b>[+]</b> <em>re</em>         Ghidra, Frida</div>
+          <div class="ln" data-at="0.55"><b>[+]</b> <em>automotive</em> infotainment units</div>
+          <div class="ln" data-at="0.70"><b>[+]</b> <em>mobile</em>     Android Auto, CarPlay</div>
+        </div>
+      </div>
+    </div>
+    <div class="pbar"><i></i></div>
+  </div>
+</section>
+
+<!-- ===== hardware ===== -->
+<section class="chapter" id="hardware" data-beats="3" style="--len: 3" aria-labelledby="hardware-h">
+  <div class="stage">
+    <div class="bg always"><img src="assets/img/scope.webp" alt="An oscilloscope showing a square wave" loading="lazy"><div class="tint"></div></div>
+    <div class="shade"></div>
+    <div class="in scene">
+      <div class="copy">
+        <p class="cmd" data-at="0.02"><span class="ps">george@kali:~$</span> <span class="c">cd ~/side-channel</span></p>
+        <h2 class="title" id="hardware-h">The power trace <span class="hl">gives it away</span></h2>
+        <p class="meta"><b>Physical Attacks on Secure Systems</b>, Radboud MSc, <a class="lnk" href="https://github.com/georgenadejde/side-channel-analysis" target="_blank" rel="noopener">code on GitHub</a></p>
+        <div class="beats">
+          <p class="beat" data-b="0">Every operation a chip runs changes the power it draws. That is enough to leak a secret key.</p>
+          <p class="beat" data-b="1">I implemented correlation power analysis and template attacks on AES and Ed25519, and differential fault analysis on AES.</p>
+          <p class="beat" data-b="2">Then TVLA, to check whether a masked implementation still leaks.</p>
+        </div>
+        <div class="dots" aria-hidden="true"><i data-b="0"></i><i data-b="1"></i><i data-b="2"></i></div>
+      </div>
+      <div class="scopebox">
+        <div class="scope-top"><span><b>CH1</b> power, AES-128 round 1</span><span>illustration</span></div>
+        <canvas id="trace" role="img" aria-label="Illustration of a power trace that draws as you scroll, with a leakage spike"></canvas>
+      </div>
+    </div>
+    <div class="pbar"><i></i></div>
+  </div>
+</section>
+
+<!-- ===== the stack ===== -->
+<section class="chapter" id="stack" style="--len: 4.6" aria-labelledby="stack-h">
+  <div class="stage">
+    <div class="bg" data-sk="0" style="--h: 28"><img src="assets/img/sk-keys.webp" alt="" loading="lazy"><div class="tint"></div></div>
+    <div class="bg" data-sk="1" style="--h: 12"><img src="assets/img/sk-switch.webp" alt="" loading="lazy"><div class="tint"></div></div>
+    <div class="bg" data-sk="2" style="--h: 345"><img src="assets/img/sk-arch.webp" alt="" loading="lazy"><div class="tint"></div></div>
+    <div class="bg" data-sk="3" style="--h: 230"><img src="assets/img/sk-listing.webp" alt="" loading="lazy"><div class="tint"></div></div>
+    <div class="bg" data-sk="4" style="--h: 200"><img src="assets/img/sdr.webp" alt="" loading="lazy"><div class="tint"></div></div>
+    <div class="bg" data-sk="5" style="--h: 165"><img src="assets/img/sk-solder.webp" alt="" loading="lazy"><div class="tint"></div></div>
+    <div class="bg" data-sk="6" style="--h: 135"><img src="assets/img/sk-wafer.webp" alt="" loading="lazy"><div class="tint"></div></div>
+    <div class="shade"></div>
+    <div class="in st-scene">
+      <div>
+        <p class="cmd on" style="margin-bottom:16px"><span class="ps">george@kali:~$</span> <span class="c">./skills --depth</span></p>
+        <h2 id="stack-h" class="title" style="font-size:clamp(28px,2.4vw,36px);margin-bottom:24px">Web page <span class="hl">to silicon</span></h2>
+        <div class="rail" id="rail" role="group" aria-label="Layers">
+          <span class="ends">surface</span>
+          <button type="button" data-l="0">web applications</button>
+          <button type="button" data-l="1">networks</button>
+          <button type="button" data-l="2">operating systems</button>
+          <button type="button" data-l="3">software and malware</button>
+          <button type="button" data-l="4">radio protocols</button>
+          <button type="button" data-l="5">firmware and embedded</button>
+          <button type="button" data-l="6">silicon and crypto</button>
+          <span class="ends">metal</span>
+        </div>
+      </div>
+      <div class="layers">
+        <div class="layer" data-l="0"><span class="n">layer 1 of 7</span><h3>Web applications</h3>
+          <div class="sides"><div class="side atk"><h4>attack</h4><ul><li>SQL injection, with and without sqlmap</li><li>Cross-site scripting and SSRF</li><li>IDOR and authentication bypass</li><li>File inclusion and command injection</li><li>Race conditions</li></ul></div>
+          <div class="side def"><h4>defend</h4><ul><li>OWASP Top 10</li><li>Spotting insecure design and data handling</li><li>Access control and session review</li></ul></div></div>
+          <p class="where"><b>Where:</b> TryHackMe web rooms, Jr Penetration Tester</p></div>
+        <div class="layer" data-l="1"><span class="n">layer 2 of 7</span><h3>Networks</h3>
+          <div class="sides"><div class="side atk"><h4>attack</h4><ul><li>Host discovery and port scanning with Nmap</li><li>Service enumeration: SMB, FTP, NFS, SMTP</li><li>Brute forcing logins with Hydra</li><li>Man-in-the-middle on cleartext protocols</li></ul></div>
+          <div class="side def"><h4>defend</h4><ul><li>Firewalls and intrusion detection</li><li>Packet analysis with Wireshark and tcpdump</li><li>TLS and the secure protocol variants</li><li>Teaching Networks and Security</li></ul></div></div>
+          <p class="where"><b>Where:</b> TryHackMe network rooms, Advanced Network Security, teaching assistant</p></div>
+        <div class="layer" data-l="2"><span class="n">layer 3 of 7</span><h3>Operating systems</h3>
+          <div class="sides"><div class="side atk"><h4>attack</h4><ul><li>Linux privilege escalation: SUID, capabilities, cron</li><li>Windows privilege escalation</li><li>Reverse shells, Metasploit and Meterpreter</li><li>Active Directory basics</li></ul></div>
+          <div class="side def"><h4>defend</h4><ul><li>Log analysis and SIEM</li><li>Incident response fundamentals</li><li>SOC tooling and endpoint monitoring</li><li>Teaching Operating Systems Security</li></ul></div></div>
+          <p class="where"><b>Where:</b> Hack The Box, OverTheWire Bandit, SOC Level 1, teaching assistant</p></div>
+        <div class="layer" data-l="3"><span class="n">layer 4 of 7</span><h3>Software and malware</h3>
+          <div class="sides"><div class="side atk"><h4>attack</h4><ul><li>Reverse engineering x86 and ARM</li><li>Ghidra and Binary Ninja</li><li>Dynamic instrumentation with Frida</li></ul></div>
+          <div class="side def"><h4>defend</h4><ul><li>Malware triage with YARA and CAPA</li><li>Analysis labs in REMnux and FlareVM</li><li>Built a static analysis tool with LLM reports</li></ul></div></div>
+          <p class="where"><b>Where:</b> Binary Analysis Assistant, Frida certificate, MSc Reverse Engineering</p></div>
+        <div class="layer" data-l="4"><span class="n">layer 5 of 7</span><h3>Radio protocols</h3>
+          <div class="sides"><div class="side atk"><h4>attack</h4><ul><li>Software-defined radio</li><li>Crafting and transmitting custom radio messages</li><li>Protocol fuzzing</li></ul></div>
+          <div class="side def"><h4>defend</h4><ul><li>Test oracles on NMEA 2000 and NMEA 0183</li><li>Evaluating how devices handle unexpected input</li><li>Safe lab practice: cabled, attenuated, nothing on air</li></ul></div></div>
+          <p class="where"><b>Where:</b> master's thesis at Bureau Veritas Cybersecurity</p></div>
+        <div class="layer" data-l="5"><span class="n">layer 6 of 7</span><h3>Firmware and embedded</h3>
+          <div class="sides"><div class="side atk"><h4>attack</h4><ul><li>Firmware extraction and analysis</li><li>Debug interfaces: UART, SWD, JTAG</li><li>Binwalk</li></ul></div>
+          <div class="side def"><h4>defend</h4><ul><li>Forensics of car infotainment units</li><li>Tracing phone data left by Android Auto and CarPlay</li></ul></div></div>
+          <p class="where"><b>Where:</b> master's thesis, Netherlands Forensic Institute</p></div>
+        <div class="layer" data-l="6"><span class="n">layer 7 of 7</span><h3>Silicon and crypto</h3>
+          <div class="sides"><div class="side atk"><h4>attack</h4><ul><li>Correlation power analysis on AES</li><li>Template attacks on AES and Ed25519</li><li>Differential fault analysis</li></ul></div>
+          <div class="side def"><h4>defend</h4><ul><li>TVLA leakage assessment of masked code</li><li>Post-quantum signatures and their cost</li><li>Authenticated encryption and deck functions</li></ul></div></div>
+          <p class="where"><b>Where:</b> Physical Attacks on Secure Systems, BSc thesis on AprèsSQI</p></div>
+      </div>
+    </div>
+    <div class="pbar"><i></i></div>
+  </div>
+</section>
+
+<!-- ===== the record, sideways ===== -->
+<section class="chapter" id="record" style="--len: 6" aria-labelledby="record-h">
+  <div class="stage">
+    <div class="track" id="track">
+      <article class="panel intro"><div class="body"><p class="cmd on"><span class="ps">george@kali:~$</span> <span class="c">cat record.log</span></p><h2 class="title" id="record-h">Where I've <span class="hl">been</span></h2><p>2021 to now, newest first</p></div></article>
+      <article class="panel pn-sea"><img class="bgimg" src="assets/img/ship.webp" alt="" loading="lazy"><div class="tint"></div><div class="shade"></div><span class="yr">2026</span>
+        <div class="body"><span class="org">Bureau Veritas Cybersecurity, with Radboud University, Sep 2026 to Feb 2027</span><h3>Master's thesis, maritime security</h3>
+          <p>A security evaluation of the AIS equipment ships use to share their identity and position. Results follow once the thesis is published.</p>
+          <p class="kit"><span>Areas:</span> software-defined radio, security testing, embedded systems, Python</p></div></article>
+      <article class="panel"><img class="bgimg" src="assets/img/board.webp" alt="" loading="lazy"><div class="tint"></div><div class="shade"></div><span class="yr">2026</span>
+        <div class="body"><span class="org">GipHouse, Nijmegen, Feb to Jun 2026</span><h3>Project manager</h3>
+          <p>I led six engineers building ToDI, an interactive tool for teaching Dutch intonation, for Radboud's Department of Language and Communication. I negotiated requirements with the academic clients and ran four Scrum sprints, from the first content editor to delivery.</p>
+          <p class="kit"><span>Used:</span> Scrum, requirements engineering, risk management, stakeholder meetings</p></div></article>
+      <article class="panel pn-car"><img class="bgimg" src="assets/img/car.webp" alt="" loading="lazy"><div class="tint"></div><div class="shade"></div><span class="yr">2025</span>
+        <div class="body"><span class="org">Netherlands Forensic Institute, The Hague, Sep 2025 to Feb 2026</span><h3>Automotive security and forensics intern</h3>
+          <p>In the Digital and Biometric Traces department I investigated which traces Android Auto and Apple CarPlay leave in a car's infotainment system. The work combined automotive security with forensic analysis.</p>
+          <p class="kit"><span>Areas:</span> automotive security, embedded and OT systems, digital forensics. <span>Tools:</span> Ghidra, Frida</p></div></article>
+      <article class="panel"><img class="bgimg" src="assets/img/servers.webp" alt="" loading="lazy"><div class="tint"></div><div class="shade"></div><span class="yr">2024</span>
+        <div class="body"><span class="org">GipHouse for Edufort, Nijmegen, Jan to Jun 2024</span><h3>Software engineer</h3>
+          <p>I designed and improved Edufort's SIEM tool and privacy portal. I owned continuous integration and built a dashboard that links the front-end graphs to the database, so each user sees their privacy situation live.</p>
+          <p class="kit"><span>Tools:</span> PHP, Symfony, SQL, GitHub Actions</p></div></article>
+      <article class="panel"><img class="bgimg" src="assets/img/hall.webp" alt="" loading="lazy"><div class="tint"></div><div class="shade"></div><span class="yr">2022</span>
+        <div class="body"><span class="org">Radboud University, Nijmegen, Sep 2022 to Jan 2026</span><h3>Student assistant</h3>
+          <p>Course coordinators appointed me to run weekly working groups, grade assignments and give feedback. Nine courses over four years: Operating Systems Security, Networks and Security, Processors, Object Oriented and Imperative Programming, Information Modelling and Databases, Matrix Calculation, Calculus and Probability, and Complexity.</p></div></article>
+      <article class="panel"><img class="bgimg" src="assets/img/huygens.webp" alt="" loading="lazy"><div class="tint"></div><div class="shade"></div><span class="yr">MSc</span>
+        <div class="body"><span class="org">Radboud University, Nijmegen, since 2024</span><h3>MSc Cyber Security</h3>
+          <p>Hardware Security, Side Channel Analysis, Reverse Engineering, Software Security, Advanced Network Security, Cryptology, Applied Cryptography, and Online Tracking and Privacy.</p>
+          <p class="kit"><span>Certificates:</span> Security Analyst Level 1 (SAL1), SOC Level 1, Jr Penetration Tester, Cyber Security 101 (TryHackMe), Reverse Engineering with Frida (Udemy)</p></div></article>
+      <article class="panel"><img class="bgimg" src="assets/img/books.webp" alt="" loading="lazy"><div class="tint"></div><div class="shade"></div><span class="yr">BSc</span>
+        <div class="body"><span class="org">Radboud University, Nijmegen, 2021 to 2024</span><h3>BSc Computing Science, cum laude</h3>
+          <p>Graduated with an 8.00 out of 10. My thesis designed a more precise cost model for verifying AprèsSQI, a post-quantum signature scheme in NIST's standardisation process.</p>
+          <p class="kit"><a class="lnk" href="https://www.cs.ru.nl/bachelors-theses/2024/George-Nicolas_Nadejde___1051528___Improving_Apr%C3%A8sSQI-s_cost_model_for_verification.pdf" target="_blank" rel="noopener">Read the thesis</a></p></div></article>
+    </div>
+    <div class="pbar"><i></i></div>
+  </div>
+</section>
+
+<!-- ===== projects: real demos ===== -->
+<section class="chapter" id="projects" data-beats="4" style="--len: 4.4" aria-labelledby="projects-h">
+  <div class="stage">
+    <div class="in pj-scene">
+      <div class="copy">
+        <p class="cmd" data-at="0.02"><span class="ps">george@kali:~$</span> <span class="c">ls ~/projects</span></p>
+        <div class="pjt">
+          <div class="pj" data-pj="0"><h2 class="title" id="projects-h">Binary analysis <span class="hl">assistant</span></h2><p class="meta">Python, Streamlit, pefile, pyelftools, VirusTotal, YARAify, Gemini</p></div>
+          <div class="pj" data-pj="1"><h2 class="title">Cheat <span class="hl">Ship</span></h2><p class="meta">My hacking cheat sheet, 14 sections, published with MkDocs</p></div>
+        </div>
+        <div class="beats">
+          <p class="beat" data-b="0">Upload an ELF, PE or DLL and it reads the file type, entropy, strings and imports without ever running the file.</p>
+          <p class="beat" data-b="1">Then it asks VirusTotal and YARAify about the file and has an LLM write a threat report. Here, the EICAR test file: 66 of 76 engines and 4 YARA rules.</p>
+          <p class="beat" data-b="2">Everything I learn from writeups, CTFs and courses ends up here, from Nmap and web attacks to privilege escalation, Frida and crypto.</p>
+          <p class="beat" data-b="3">Each page is a working checklist of commands to copy, like this one for Linux privilege escalation.</p>
+        </div>
+        <div class="dots" aria-hidden="true"><i data-b="0"></i><i data-b="1"></i><i data-b="2"></i><i data-b="3"></i></div>
+        <div class="pjl">
+          <p class="ls" data-pj="0"><a class="lnk" href="https://binary-analysis-assistant.streamlit.app/" target="_blank" rel="noopener">Try the live demo</a><a class="lnk" href="https://github.com/georgenadejde/BinaryAnalysisAssistant" target="_blank" rel="noopener">Source on GitHub</a></p>
+          <p class="ls" data-pj="1"><a class="lnk" href="https://georgenadejde.github.io/CheatShip/" target="_blank" rel="noopener">Open Cheat Ship</a><a class="lnk" href="https://github.com/georgenadejde/CheatShip" target="_blank" rel="noopener">Source on GitHub</a></p>
+        </div>
+      </div>
+      <div class="browser" aria-label="Screens from the projects">
+        <div class="tbar"><i></i><i></i><i></i><span class="url" id="pj-url">binary-analysis-assistant.streamlit.app</span></div>
+        <div class="vp" id="vp">
+          <div class="shot" data-b="0"><img src="assets/img/baa-1.webp" width="1197" height="914" alt="Binary Analysis Assistant with the EICAR test file uploaded: entropy 4.872, one string, no imports"></div>
+          <div class="shot" data-b="1"><img src="assets/img/baa-2.webp" width="1015" height="959" alt="Binary Analysis Assistant results: flagged malicious by 66 of 76 engines, 4 public YARA rules matched"><span class="ring" style="left:22.6%;top:68.4%;width:56.2%;height:5.4%"></span></div>
+          <div class="shot" data-b="2"><img src="assets/img/cs-home.webp" width="1280" height="1503" alt="The Cheat Ship home page listing its sections"></div>
+          <div class="shot" data-b="3"><img src="assets/img/cs-privesc.webp" width="1280" height="3600" alt="The Cheat Ship page on Linux privilege escalation with command checklists"></div>
+        </div>
+      </div>
+    </div>
+    <div class="pbar"><i></i></div>
+  </div>
+</section>
+
+<!-- ===== attack chains ===== -->
+<section class="chapter" id="chains" style="--len: 3.4" aria-labelledby="chains-h">
+  <div class="stage">
+    <div class="in ch-scene">
+      <div class="ch-head">
+        <div><p class="cmd on" style="margin-bottom:8px"><span class="ps">george@kali:~$</span> <span class="c">cat ~/writeups/htb/*</span></p><h2 class="title" id="chains-h" style="font-size:clamp(40px,5vw,76px)"><span style="color: var(--atk)">Break in,</span> <span style="color: var(--def)">then catch it</span></h2></div>
+        <div class="toggle" role="group" aria-label="View"><button type="button" id="v-att" aria-pressed="true">attacker view</button><button type="button" id="v-def" aria-pressed="false">defender view</button></div>
+      </div>
+      <div class="lanes" id="lanes">
+        <div class="lane"><h3>Cap<small>Linux, easy</small></h3><div class="chain">
+          <div class="node"><span class="st">recon</span><span class="a">Nmap finds FTP, SSH and a web dashboard</span><span class="d">scan from one host across ports</span></div><span class="conn"></span>
+          <div class="node"><span class="st">foothold</span><span class="a">IDOR on a snapshot link exposes another user's PCAP</span><span class="d">requests for IDs the user does not own</span></div><span class="conn"></span>
+          <div class="node"><span class="st">creds</span><span class="a">FTP password read from the capture</span><span class="d">cleartext FTP on the network</span></div><span class="conn"></span>
+          <div class="node"><span class="st">pivot</span><span class="a">Same password works for SSH</span><span class="d">password reuse across services</span></div><span class="conn"></span>
+          <div class="node last"><span class="st">root</span><span class="a">python has cap_setuid, escalate via GTFOBins</span><span class="d">audit file capabilities with getcap</span></div>
+        </div></div>
+        <div class="lane"><h3>Jerry<small>Windows, easy</small></h3><div class="chain">
+          <div class="node"><span class="st">recon</span><span class="a">Apache Tomcat on port 8080</span><span class="d">exposed admin interface</span></div><span class="conn"></span>
+          <div class="node"><span class="st">creds</span><span class="a">Manager login with default credentials</span><span class="d">default credentials never changed</span></div><span class="conn"></span>
+          <div class="node"><span class="st">foothold</span><span class="a">msfvenom WAR reverse shell deployed</span><span class="d">new WAR deployed from an unknown host</span></div><span class="conn"></span>
+          <div class="node last"><span class="st">system</span><span class="a">Shell as nt authority\system</span><span class="d">Tomcat running as SYSTEM</span></div>
+        </div></div>
+        <div class="lane"><h3>Lame<small>Linux, easy</small></h3><div class="chain">
+          <div class="node"><span class="st">recon</span><span class="a">vsftpd 2.3.4 and Samba 3.0.20 exposed</span><span class="d">services years out of date</span></div><span class="conn"></span>
+          <div class="node"><span class="st">dead end</span><span class="a">vsftpd backdoor does not trigger</span><span class="d">failed exploit attempt in the FTP log</span></div><span class="conn"></span>
+          <div class="node"><span class="st">exploit</span><span class="a">Samba username map script, CVE-2007-2447</span><span class="d">shell characters in an SMB username</span></div><span class="conn"></span>
+          <div class="node last"><span class="st">root</span><span class="a">Root shell straight away</span><span class="d">Samba running as root</span></div>
+        </div></div>
+      </div>
+      <p class="lane-links">Full writeups: <a class="lnk" href="https://github.com/georgenadejde/htb/tree/main/Cap" target="_blank" rel="noopener">Cap</a>, <a class="lnk" href="https://github.com/georgenadejde/htb/tree/main/Jerry" target="_blank" rel="noopener">Jerry</a>, <a class="lnk" href="https://github.com/georgenadejde/htb/tree/main/Lame" target="_blank" rel="noopener">Lame</a></p>
+    </div>
+    <div class="pbar"><i></i></div>
+  </div>
+</section>
+
+<!-- ===== all writeups and projects ===== -->
+<section class="in" id="browse">
+  <div class="prompt" data-cmd="grep -ri . ~/writeups" data-out="opened writeups/, searchable"></div>
+  <div class="win closed">
+    <div class="wbar"><i></i><i></i><i></i><b>writeups/</b><span>every writeup</span></div>
+    <div class="wbody">
+      <span class="wtag">search every writeup</span>
+      <div class="finder" id="finder">
+        <div class="finder-bar">
+          <label class="search" for="q"><span>$ grep</span><input id="q" type="search" placeholder="nmap, privesc, burp" autocomplete="off" aria-label="Search writeups"></label>
+          <div class="chips" id="platforms" role="group" aria-label="Platform"></div>
+        </div>
+        <div class="chips" id="topics" role="group" aria-label="Topic"></div>
+        <div class="wrows" id="rows"></div>
+        <div class="finder-foot"><span id="shown"></span><button class="btn" id="more" type="button">show all</button></div>
       </div>
     </div>
   </div>
-  <div class="hero-cta" data-delay="4200">
-    <a href="#about" class="btn-primary">Explore Profile</a>
-    <a href="#contact" class="btn-ghost">Get In Touch</a>
+</section>
+
+<!-- ===== closing shell ===== -->
+<section class="chapter" id="contact" style="--len: 1; margin-top: 96px" aria-labelledby="contact-h">
+  <div class="stage">
+    <div class="in ct-scene">
+      <div class="ct-copy">
+        <h2 class="title" id="contact-h">Attack. Defend.<br><span class="hl">Talk to me.</span></h2>
+        <p>I'm looking for a role in cyber security, in offensive work such as penetration testing and security research, or defensive work such as detection and forensics. Write to me about a position or a project, or find me on <a class="lnk" href="https://linkedin.com/in/george-nadejde" target="_blank" rel="noopener">LinkedIn</a> and <a class="lnk" href="https://github.com/georgenadejde" target="_blank" rel="noopener">GitHub</a>.</p>
+        <button class="btn p" type="button" id="cvbtn">CV, updating</button>
+      </div>
+      <div class="shell">
+        <div class="tbar"><i></i><i></i><i></i><span>george@kali: ~</span></div>
+        <div class="shell-out" id="out" aria-live="polite"></div>
+        <form class="shell-in" id="sh"><label for="cmd" id="ps">george@kali:~$</label><input id="cmd" autocomplete="off" spellcheck="false" aria-label="Terminal input"></form>
+        <div class="sugg"><button type="button" data-c="./contact.sh">./contact.sh</button><button type="button" data-c="help">help</button><button type="button" data-c="whoami">whoami</button><button type="button" data-c="ls">ls</button><button type="button" data-c="ctf">ctf</button></div>
+      </div>
+    </div>
   </div>
-  <div class="scroll-indicator">
-  <span>scroll</span>
-  <div class="scroll-mouse">
-    <div class="scroll-mouse-dot"></div>
+</section>
+</main>
+
+<details class="credits in">
+  <summary>George Nădejde, 2026. Photographs via Wikimedia Commons, graded to the page.</summary>
+  <ul>
+    <li><a href="https://commons.wikimedia.org/wiki/File:Testing_AstroPix,_A_New_Gamma-Ray_Detector_(SVS14809_-_ASTEP_Chips3).jpg">Lab bench</a>, NASA Scientific Visualization Studio, public domain</li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:Container_ship_Express_Black_Sea_in_Fremantle_Harbour,_April_2026_02.jpg">Container ship</a>, Calistemon, CC BY-SA 4.0</li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:SB-104hpsdr.JPG">Software-defined radio</a>, Richard Ames, CC BY-SA 3.0</li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:Printed_Circuit_Board_9990.jpg">Circuit board</a>, Ashley Pomeroy, CC BY 4.0</li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:360-degree_surround-view_parking_camera_display_on_an_infotainment_screen.jpg">Infotainment screen</a>, Tessa Bury, CC BY 4.0</li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:Tektronix_Oscilloscope_475A.jpg">Oscilloscope</a>, Pittigrilli, CC BY-SA 4.0</li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:PDC_server_room.jpg">Server room</a>, Esquilo, CC BY-SA 3.0</li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:Dashboard_whiteboard.jpg">Whiteboard</a>, Samuel Mann, CC BY-SA 3.0</li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:Gfp-lecture-hall.jpg">Lecture hall</a>, Yinan Chen, public domain</li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:Huygensgebouw_in_2016.jpg">Huygens building</a>, Choinowski, CC BY-SA 4.0</li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:Library_books_02.jpg">Library books</a>, Hussy~B, CC0</li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:Backlit_Laptop_Keyboard.jpg">Backlit keyboard</a>, Gre123gr, CC0</li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:Network_cables_and_switch.jpg">Network switch</a>, ProjectManhattan, CC BY-SA 3.0</li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:Arch_Linux_system_update_via_pacman_on_an_Acer_laptop.jpg">Linux laptop</a>, Solijon Solayev, CC BY-SA 4.0</li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:IBM_keypunch_deck_and_program_listing_for_Assembly_language_student_program_at_New_York_University_1979.jpg">Assembly listing</a>, Jonathan Schilling, CC BY-SA 4.0</li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:Soldering_a_0805.jpg">Soldering</a>, Aisart, CC BY-SA 3.0</li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:5C2A5953R_-_49913961083_%E2%80%93_Silicon_Wafer_20200519.jpg">Silicon wafer</a>, Rob Bulmahn, CC BY 2.0</li>
+  </ul>
+</details>
+
+<div class="tmux" aria-label="Chapters">
+  <div class="in">
+    <span class="sess">[george]</span>
+    <a href="#boot" data-for="boot">0:boot</a>
+    <a href="#thesis" data-for="thesis">1:thesis</a>
+    <a href="#forensics" data-for="forensics">2:forensics</a>
+    <a href="#hardware" data-for="hardware">3:hardware</a>
+    <a href="#stack" data-for="stack">4:skills</a>
+    <a href="#record" data-for="record">5:record</a>
+    <a href="#projects" data-for="projects">6:projects</a>
+    <a href="#chains" data-for="chains">7:writeups</a>
+    <a href="#contact" data-for="contact">8:contact</a>
+    <span class="right">"kali" Nijmegen</span>
   </div>
 </div>
-</section>
-
-<!-- ===== ABOUT ===== -->
-<section id="about" class="section">
-  <div class="container">
-    <div class="section-header">
-      <span class="section-tag">$ cat about.md</span>
-      <h2 class="section-title">About Me</h2>
-    </div>
-    <div class="about-grid">
-      <div class="about-text">
-        <p>Diligent and ambitious cyber security professional eager to learn how systems work and interact with each other. I tackle challenges with <span class="highlight">curiosity</span> and a <span class="highlight">problem-solving mindset</span>, continuously seeking innovative solutions and growth opportunities.</p>
-        <p>My passion for cyber security inspires me to explore new ways of securing our digital environment through platforms such as <a href="https://tryhackme.com/p/0x6ung3r" target="_blank" class="inline-link">TryHackMe</a> and <a href="https://hackthebox.com" target="_blank" class="inline-link">Hack The Box</a>.</p>
-        <p>I'm now looking for my next challenge — waiting impatiently to hack my way into a new role where I can prove my skills and knowledge.</p>
-        <div class="about-badges">
-          <span class="badge">🔐 Penetration Testing</span>
-          <span class="badge">🔬 Reverse Engineering</span>
-          <span class="badge">🧬 Digital Forensics</span>
-          <span class="badge">🛡️ Hardware Security</span>
-          <span class="badge">🌐 Network Security</span>
-          <span class="badge">🔑 Cryptography</span>
-        </div>
-      </div>
-      <div class="about-stats">
-        <a href="https://tryhackme.com/p/0x6ung3r" target="_blank" rel="noopener noreferrer" class="stat-card stat-card-link">
-          <span class="stat-num" style="color: var(--yellow);">Top 200</span>
-          <span class="stat-label">Netherlands Ranking<br><small>TryHackMe</small></span>
-        </a>
-        <a href="https://tryhackme.com/p/0x6ung3r" target="_blank" rel="noopener noreferrer" class="stat-card stat-card-link">
-          <span class="stat-num" style="color: var(--yellow);">Top 1%</span>
-          <span class="stat-label">Global Ranking<br><small>TryHackMe</small></span>
-        </a>
-        <a href="#education" class="stat-card">
-          <span class="stat-num">8.00</span>
-          <span class="stat-denom">/10</span>
-          <span class="stat-label">BSc GPA<br><small>Cum Laude</small></span>
-        </a>
-        <a href="#experience" class="stat-card">
-          <span class="stat-num count-int">9</span>
-          <span class="stat-label">Courses<br>Assisted</span>
-        </a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== EXPERIENCE ===== -->
-<section id="experience" class="section section-dark">
-  <div class="container">
-    <div class="section-header">
-      <span class="section-tag">$ ls -la ./experience/</span>
-      <h2 class="section-title">Experience</h2>
-    </div>
-    <div class="timeline">
-
-      <div class="timeline-item">
-        <div class="timeline-dot"></div>
-        <div class="timeline-card">
-          <div class="timeline-meta">
-            <span class="timeline-date">Feb 2026 – Jun 2026</span>
-            <span class="timeline-loc">📍 Nijmegen, Netherlands</span>
-          </div>
-          <h3 class="timeline-role">Project Manager</h3>
-          <a href="https://giphouse.nl/" target="_blank" class="timeline-org">GipHouse</a>
-          <p class="timeline-desc">Managed a 6-person engineering team delivering ToDI, an interactive Dutch-intonation teaching platform, for Radboud University's Department of Language and Communication. Negotiated requirements with academic stakeholders and ran the full Scrum cycle across four sprints, from a working content-editing tool through final delivery.</p>
-          <div class="timeline-tags">
-            <span class="tag">Project Management</span>
-            <span class="tag">Stakeholder Management</span>
-            <span class="tag">SCRUM</span>
-            <span class="tag">Requirements Engineering</span>
-            <span class="tag">Risk Management</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="timeline-item">
-        <div class="timeline-dot"></div>
-        <div class="timeline-card">
-          <div class="timeline-meta">
-            <span class="timeline-date">Sept 2025 – Feb 2026</span>
-            <span class="timeline-loc">📍 The Hague, Netherlands</span>
-          </div>
-          <h3 class="timeline-role">Intern — Digital & Biometric Traces</h3>
-          <a href="https://www.forensischinstituut.nl/" target="_blank" class="timeline-org">Netherlands Forensic Institute (NFI)</a>
-          <p class="timeline-desc">Investigated what relevant digital information is left in vehicle infotainment systems as a result of using Android Auto or Apple CarPlay. Combined automotive security knowledge with forensic analysis techniques.</p>
-          <div class="timeline-tags">
-            <span class="tag">Automotive Security</span>
-            <span class="tag">Reverse Engineering</span>
-            <span class="tag">Ghidra</span>
-            <span class="tag">Frida</span>
-            <span class="tag">Digital Forensics</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="timeline-item">
-        <div class="timeline-dot"></div>
-        <div class="timeline-card">
-          <div class="timeline-meta">
-            <span class="timeline-date">Sept 2022 – Jan 2026</span>
-            <span class="timeline-loc">📍 Nijmegen, Netherlands</span>
-          </div>
-          <h3 class="timeline-role">Student Assistant</h3>
-          <a href="https://www.ru.nl/" target="_blank" class="timeline-org">Radboud University</a>
-          <p class="timeline-desc">Appointed by course coordinators to conduct weekly working groups, grade assignments and provide constructive feedback. Supported students across a wide range of computer science courses.</p>
-          <div class="timeline-courses">
-            <span class="course-pill">Operating Systems Security</span>
-            <span class="course-pill">Networks and Security</span>
-            <span class="course-pill">Processors</span>
-            <span class="course-pill">Object Oriented Programming</span>
-            <span class="course-pill">Imperative Programming</span>
-            <span class="course-pill">Information Modelling & Databases</span>
-            <span class="course-pill">Matrix Calculation</span>
-            <span class="course-pill">Calculus & Probability</span>
-            <span class="course-pill">Complexity</span>
-          </div>
-          <div class="timeline-tags">
-            <span class="tag">Mentorship</span>
-            <span class="tag">Communication</span>
-            <span class="tag">Time Management</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="timeline-item">
-        <div class="timeline-dot"></div>
-        <div class="timeline-card">
-          <div class="timeline-meta">
-            <span class="timeline-date">Jan 2024 – June 2024</span>
-            <span class="timeline-loc">📍 Nijmegen, Netherlands</span>
-          </div>
-          <h3 class="timeline-role">Software Engineer</h3>
-          <a href="https://giphouse.nl/" target="_blank" class="timeline-org">GipHouse</a>
-          <p class="timeline-desc">Designed and improved the <a href="https://edufort.nl" target="_blank" class="inline-link">Edufort</a>'s SIEM tool and privacy portal using Symfony and PHP, adhering to SCRUM principles. Responsible for Continuous Integration via GitHub Actions and implementing a dynamic dashboard connecting front-end data graphs to the database — enabling real-time, interactive visualizations of each user's privacy situation.</p>
-          <div class="timeline-tags">
-            <span class="tag">PHP</span>
-            <span class="tag">Symfony</span>
-            <span class="tag">SCRUM</span>
-            <span class="tag">GitHub Actions</span>
-            <span class="tag">CI/CD</span>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- ===== SKILLS ===== -->
-<section id="skills" class="section">
-  <div class="container">
-    <div class="section-header">
-      <span class="section-tag">$ nmap --skills george.nadejde</span>
-      <h2 class="section-title">Skills & Arsenal</h2>
-    </div>
-    <div class="skills-grid">
-
-     <div class="skill-category">
-        <div class="skill-cat-header">
-          <span class="skill-icon">🔐</span>
-          <h3>Cryptography</h3>
-        </div>
-        <p class="skill-desc">Expertise in deck function primitives, post-quantum cryptanalysis, and secure protocol implementation (IPSec/TLS).</p>
-        <div class="skill-tags">
-          <span class="skill-tag">Deck Functions (Farfalle/Xoodoo)</span>
-          <span class="skill-tag">Differential Cryptanalysis</span>
-          <span class="skill-tag">Authenticated Encryption (AEAD)</span>
-          
-          <span class="skill-tag">Post-Quantum Cryptography</span>
-          <span class="skill-tag">Multivariate & Lattice-based Schemes</span>
-          <span class="skill-tag">Digital Signatures (Hash-Based/Fiat-Shamir)</span>
-          
-          <span class="skill-tag">Zero-Knowledge Proofs</span>
-          <span class="skill-tag">Key management</span>
-        </div>
-      </div>
-
-      <div class="skill-category">
-        <div class="skill-cat-header">
-          <span class="skill-icon">🔬</span>
-          <h3>Reverse Engineering & Forensics</h3>
-        </div>
-        <p class="skill-desc">Static and dynamic analysis of binaries, firmware, and mobile applications. Digital forensics of embedded and automotive systems.</p>
-        <div class="skill-tags">
-          <span class="skill-tag">Ghidra</span>
-          <span class="skill-tag">Frida</span>
-          <span class="skill-tag">Binary Ninja</span>
-          <span class="skill-tag">Binwalk</span>
-          <span class="skill-tag">x86 / ARM Assembly</span>
-          <span class="skill-tag">Firmware Extraction</span>
-          <span class="skill-tag">UART / SWD / JTAG</span>
-          <span class="skill-tag">Automotive Forensics</span>
-          <span class="skill-tag">Android Auto / CarPlay</span>
-        </div>
-      </div>
-
-      <div class="skill-category">
-        <div class="skill-cat-header">
-          <span class="skill-icon">⚔️</span>
-          <h3>Penetration Testing</h3>
-        </div>
-        <p class="skill-desc">Network and web application security testing, vulnerability research, and offensive tooling.</p>
-        <div class="skill-tags">
-          <span class="skill-tag">Nmap</span>
-          <span class="skill-tag">BurpSuite</span>
-          <span class="skill-tag">Metasploit</span>
-          <span class="skill-tag">Wireshark</span>
-          <span class="skill-tag">JohnTheRipper</span>
-          <span class="skill-tag">SQLMap</span>
-          <span class="skill-tag">Gobuster</span>
-          <span class="skill-tag">dirb</span>
-          <span class="skill-tag">Hydra</span>
-        </div>
-      </div>
-
-      <div class="skill-category">
-        <div class="skill-cat-header">
-          <span class="skill-icon">💻</span>
-          <h3>Programming</h3>
-        </div>
-        <p class="skill-desc">Systems and scripting languages used across security research, tool development, and academic work.</p>
-        <div class="skill-tags">
-          <span class="skill-tag">Python</span>
-          <span class="skill-tag">C / C++</span>
-          <span class="skill-tag">Assembly</span>
-          <span class="skill-tag">Bash</span>
-          <span class="skill-tag">Powershell</span>
-          <span class="skill-tag">Java</span>
-          <span class="skill-tag">PHP</span>
-          <span class="skill-tag">SQL</span>
-          <span class="skill-tag">SageMath</span>
-          <span class="skill-tag">NumPy / SciPy</span>
-          <span class="skill-tag">Jupyter</span>
-        </div>
-      </div>
-
-      <div class="skill-category">
-        <div class="skill-cat-header">
-          <span class="skill-icon">🛡️</span>
-          <h3>Hardware Security</h3>
-        </div>
-        <p class="skill-desc">Side channel analysis, fault injection, embedded systems analysis and hardware-level attack surfaces.</p>
-        <div class="skill-tags">
-          <span class="skill-tag">Side Channel Analysis</span>
-          <span class="skill-tag">Fault Injection</span>
-          <span class="skill-tag">Template Attacks</span>
-          <span class="skill-tag">Correlation Power Analysis</span>
-          <span class="skill-tag">Differential Power Analysis</span>
-          <span class="skill-tag">VHDL</span>
-        </div>
-      </div>
-
-      <div class="skill-category">
-        <div class="skill-cat-header">
-          <span class="skill-icon">🔧</span>
-          <h3>Development & Tooling</h3>
-        </div>
-        <p class="skill-desc">Software engineering tools and workflows used in academic projects and professional internships.</p>
-        <div class="skill-tags">
-          <span class="skill-tag">Git / GitHub</span>
-          <span class="skill-tag">Docker</span>
-          <span class="skill-tag">GitHub Actions</span>
-          <span class="skill-tag">Linux</span>
-          <span class="skill-tag">PHP / Symfony</span>
-          <span class="skill-tag">HTML / CSS / JS</span>
-          <span class="skill-tag">Jekyll</span>
-          <span class="skill-tag">AWS</span>
-          <span class="skill-tag">NodeJS</span>
-        </div>
-      </div>
-
-    </div>
-
-  <!-- Certifications -->
-<div class="certs-section">
-  <h3 class="certs-title">Certifications</h3>
-  <div class="certs-grid">
-
-    <a href="https://tryhackme-certificates.s3-eu-west-1.amazonaws.com/THM-EWPLIODTFS.pdf" target="_blank" class="cert-card">
-      <div class="cert-icon">
-        <img src="https://tryhackme.com/img/favicon.png" alt="TryHackMe" />
-      </div>
-      <div class="cert-info">
-        <h4>SOC Level 1</h4>
-        <span class="cert-issuer">TryHackMe</span>
-        <p>
-          Learn the skills needed to jumpstart my career as a SOC Level 1 Analyst or Security Analyst:
-          SOC tools and operations, exploring network and web attacks, monitor endpoints for threats, utilising SIEM to handle 
-          incidents.
-        </p>
-      </div>
-    </a>
-
-    <a href="https://tryhackme-certificates.s3-eu-west-1.amazonaws.com/THM-HAUDJ3YMF3.pdf" target="_blank" class="cert-card">
-      <div class="cert-icon">
-        <img src="https://tryhackme.com/img/favicon.png" alt="TryHackMe" />
-      </div>
-      <div class="cert-info">
-        <h4>Jr Penetration Tester</h4>
-        <span class="cert-issuer">TryHackMe</span>
-        <p>
-          Learn the necessary skills to start a career as a penetration tester: 
-          pentesting methodologies and tactics, enumeration, exploitation and reporting, realistic hands-on hacking exercises,
-          security tools used in the industry.
-        </p>
-      </div>
-    </a>
-
-    <a href="https://www.udemy.com/certificate/UC-13e69f1d-4b32-4177-b8a1-fac0e5491fb3/" target="_blank" class="cert-card">
-      <div class="cert-icon">
-        <img src="https://www.udemy.com/staticx/udemy/images/v7/logo-udemy.svg" alt="Udemy" />
-      </div>
-      <div class="cert-info">
-        <h4>Reverse Engineering: Frida for Beginners</h4>
-        <span class="cert-issuer">Udemy</span>
-        <p>Hands-on introduction to dynamic instrumentation using Frida — hooking functions, inspecting memory, and reverse engineering mobile and desktop applications.</p>
-      </div>
-    </a>
-
-    <a href="https://tryhackme.com/certificate/THM-METUPQ9NNE" target="_blank" class="cert-card">
-      <div class="cert-icon">
-        <img src="https://tryhackme.com/img/favicon.png" alt="TryHackMe" />
-      </div>
-      <div class="cert-info">
-        <h4>Cyber Security 101</h4>
-        <span class="cert-issuer">TryHackMe</span>
-        <p>A structured introduction to core cyber security domains — networking, Linux, web security, and defensive techniques.</p>
-      </div>
-    </a>
-
-    <a href="https://tryhackme-certificates.s3-eu-west-1.amazonaws.com/THM-1PYBZLVTDD.pdf" target="_blank" class="cert-card">
-      <div class="cert-icon">
-        <img src="https://tryhackme.com/img/favicon.png" alt="TryHackMe" />
-      </div>
-      <div class="cert-info">
-        <h4>Pre Security Learning Path</h4>
-        <span class="cert-issuer">TryHackMe</span>
-        <p>Foundational cyber security concepts, tools and techniques.</p>
-      </div>
-    </a>
-
-    <a href="https://tryhackme-certificates.s3-eu-west-1.amazonaws.com/THM-YXNUP1XBPC.pdf" target="_blank" class="cert-card">
-      <div class="cert-icon">
-        <img src="https://tryhackme.com/img/favicon.png" alt="TryHackMe" />
-      </div>
-      <div class="cert-info">
-        <h4>Intro to Cyber</h4>
-        <span class="cert-issuer">TryHackMe</span>
-        <p>Entry-level overview of the cyber security landscape, covering common attack types, career paths, and essential defensive concepts.</p>
-      </div>
-    </a>
-
-    <a href="assets/Partner-_NDG_Linux_Unhatched_certificate_george-nadejde.jpg" target="_blank" class="cert-card">
-      <div class="cert-icon">
-        <img src="https://www.netacad.com/favicon.ico" alt="Cisco NetAcad" />
-      </div>
-      <div class="cert-info">
-        <h4>Linux Unhatched</h4>
-        <span class="cert-issuer">Cisco Networking Academy</span>
-        <p>Foundational command-line skills and core knowledge of the Linux operating system.</p>
-      </div>
-    </a>
-    
-    <a href="assets/certificate-elements-of-ai.png" target="_blank" class="cert-card">
-      <div class="cert-icon">
-        <img src="https://www.elementsofai.com/favicon.ico" alt="Elements of AI" />
-      </div>
-      <div class="cert-info">
-        <h4>Introduction to AI</h4>
-        <span class="cert-issuer">Elements of AI · University of Helsinki</span>
-        <p>Broad introduction to AI concepts, applications, and societal implications — covering machine learning, neural networks, and AI ethics.</p>
-      </div>
-    </a>
-  </div>
-</div>
-</section>
-
-
-<!-- ===== PROJECTS ===== -->
-<section id="projects" class="section section-dark">
-  <div class="container">
-    <div class="section-header">
-      <span class="section-tag">$ git clone --writeups george@github</span>
-      <h2 class="section-title">Projects & Writeups</h2>
-    </div>
-    <p class="projects-intro">A collection of hands-on security work — CTF writeups, lab walkthroughs, and research notes organised by platform. Each entry documents my methodology, tools used, and key takeaways.</p>
-    <div class="projects-grid">
-
-      <div class="project-card">
-        <div class="project-card-top">
-          <div class="project-platform-icon">
-            <span style="font-size: 1.1rem;">📝</span>
-          </div>
-          <span class="project-arrow">↗</span>
-        </div>
-        <h3 class="project-title">Cheat Ship</h3>
-        <p class="project-desc">Personal hacking cheat sheet — built from writeups, CTFs, course notes, and personal projects.</p>
-        <div class="project-tags">
-          <span class="tag">CTF</span>
-          <span class="tag">CheatSheet</span>
-          <span class="tag">Notes</span>
-        </div>
-        <div class="project-footer">
-          <a href="https://github.com/georgenadejde/CheatShip" target="_blank" class="project-link">View Repo →</a>
-          <a href="https://georgenadejde.github.io/CheatShip/" target="_blank" class="project-link">Live Demo →</a>
-        </div>
-      </div>
-
-      <div class="project-card">
-        <div class="project-card-top">
-          <div class="project-platform-icon">
-            <span style="font-size: 1.1rem;">🔬</span>
-          </div>
-          <span class="project-arrow">↗</span>
-        </div>
-        <h3 class="project-title">Binary Analysis A(I)ssistant</h3>
-        <p class="project-desc">A static analysis tool combining classical reverse engineering techniques with LLM-powered threat assessment. Upload any binary — ELF, PE, DLL — and get a structured threat report without ever executing the file.</p>
-        <div class="project-tags">
-          <span class="tag">LLM</span>
-          <span class="tag">VirusTotal</span>
-          <span class="tag">YARA</span>
-          <span class="tag">Reverse Engineering</span>
-        </div>
-        <div class="project-footer">
-          <a href="https://github.com/georgenadejde/BinaryAnalysisAssistant" target="_blank" class="project-link">View Repo →</a>
-          <a href="https://binary-analysis-assistant.streamlit.app/" target="_blank" class="project-link">Live Demo →</a>
-        </div>
-      </div>
-
-      <a href="https://georgenadejde.github.io/tryhackme" target="_blank" class="project-card">
-        <div class="project-card-top">
-          <div class="project-platform-icon">
-            <img src="https://tryhackme.com/img/favicon.png" alt="TryHackMe" onerror="this.style.display='none'" />
-          </div>
-          <span class="project-arrow">↗</span>
-        </div>
-        <h3 class="project-title">TryHackMe Writeups</h3>
-        <p class="project-desc">Room walkthroughs covering web exploitation, privilege escalation, forensics, reverse engineering and more. Each writeup documents the full attack chain with annotated screenshots.</p>
-        <div class="project-tags">
-          <span class="tag">Web</span>
-          <span class="tag">Forensics</span>
-          <span class="tag">Privesc</span>
-          <span class="tag">Reverse Engineering</span>
-        </div>
-        <div class="project-footer">
-          <span class="project-platform thm">TryHackMe</span>
-          <span class="project-link">View Repo →</span>
-        </div>
-      </a>
-
-      <a href="https://github.com/georgenadejde/htb" target="_blank" class="project-card">
-        <div class="project-card-top">
-          <div class="project-platform-icon">
-            <img src="https://academy.hackthebox.com/favicon.ico" alt="HackTheBox" onerror="this.style.display='none'" />
-          </div>
-          <span class="project-arrow">↗</span>
-        </div>
-        <h3 class="project-title">HackTheBox Writeups</h3>
-        <p class="project-desc">Writeups from HTB, covering network security, active directory attacks, and web application penetration testing fundamentals.</p>
-        <div class="project-tags">
-          <span class="tag">Active Directory</span>
-          <span class="tag">Network</span>
-          <span class="tag">Web App</span>
-        </div>
-        <div class="project-footer">
-          <span class="project-platform htb">HackTheBox</span>
-          <span class="project-link">View Repo →</span>
-        </div>
-      </a>
-
-      <a href="https://georgenadejde.github.io/bandit" target="_blank" class="project-card">
-        <div class="project-card-top">
-          <div class="project-platform-icon">🐧</div>
-          <span class="project-arrow">↗</span>
-        </div>
-        <h3 class="project-title">Bandit / OverTheWire</h3>
-        <p class="project-desc">Writeups for OverTheWire's Bandit wargame — a Linux command-line challenge series.</p>
-        <div class="project-tags">
-          <span class="tag">Linux</span>
-          <span class="tag">CLI</span>
-        </div>
-        <div class="project-footer">
-          <span class="project-platform otw">OverTheWire</span>
-          <span class="project-link">View Repo →</span>
-        </div>
-      </a>
-
-      <a href="https://github.com/georgenadejde/side-channel-analysis" target="_blank" class="project-card">
-        <div class="project-card-top">
-          <div class="project-platform-icon">
-            <img src="https://www.ru.nl/favicon.ico" alt="RadboudUniversity" onerror="this.style.display='none'" />
-          </div>
-          <span class="project-arrow">↗</span>
-        </div>
-        <h3 class="project-title">Physical Attacks on Secure Systems</h3>
-        <p class="project-desc">Implementations of CPA, Template Attacks on AES and Ed25519, Differential Fault Analysis on AES, and TVLA leakage assessment on masked implementations.</p>
-        <div class="project-tags">
-          <span class="tag">Side-Channel Analysis</span>
-          <span class="tag">Cryptography</span>
-          <span class="tag">Hardware Security</span>
-          <span class="tag">AES</span>
-        </div>
-        <div class="project-footer">
-          <span class="project-platform ru">Radboud MSc</span>
-          <span class="project-link">View Repo →</span>
-        </div>
-      </a>
-
-    </div>
-  </div>
-</section>
-
-<!-- ===== EDUCATION ===== -->
-<section id="education" class="section">
-  <div class="container">
-    <div class="section-header">
-      <span class="section-tag">$ grep -r "education" ./george.json</span>
-      <h2 class="section-title">Education</h2>
-    </div>
-    <div class="edu-grid">
-      <div class="edu-card featured">
-        <div class="edu-content">
-          <span class="edu-status">🟢 Ongoing</span>
-          <h3>MSc in Cyber Security</h3>
-          <a href="https://www.ru.nl/" target="_blank" class="edu-uni">Radboud University</a>
-          <span class="edu-date">2024 – Present · Nijmegen, Netherlands</span>
-          <div class="edu-modules">
-            <span class="module">Hardware Security</span>
-            <span class="module">Advanced Network Security</span>
-            <span class="module">Software Security</span>
-            <span class="module">Information Security</span>
-            <span class="module">Cryptology</span>
-            <span class="module">Applied Cryptography</span>
-            <span class="module">Reverse Engineering</span>
-            <span class="module">Side Channel Analysis</span>
-            <span class="module">Online Tracking and Privacy</span>
-          </div>
-        </div>
-      </div>
-      <div class="edu-card">
-        <div class="edu-content">
-          <span class="edu-status">✅ Completed</span>
-          <h3>BSc in Computing Science</h3>
-          <a href="https://www.ru.nl/" target="_blank" class="edu-uni">Radboud University</a>
-          <span class="edu-date">2021 – 2024 · Nijmegen, Netherlands</span>
-          <div class="edu-gpa">
-            <span class="gpa-label">GPA</span>
-            <span class="gpa-value">8.00 / 10</span>
-            <span class="gpa-honors">Cum Laude 🏆</span>
-          </div>
-          <div class="edu-thesis">
-            <span class="thesis-label">Thesis: <a href="https://www.cs.ru.nl/bachelors-theses/2024/George-Nicolas_Nadejde___1051528___Improving_Apr%C3%A8sSQI-s_cost_model_for_verification.pdf" target="_blank" class="inline-link">Improving <em>AprèsSQI</em>'s cost model for verification</a></span>
-            <p>Optimized <em>AprèsSQI</em> — a NIST candidate for post-quantum signature standardization, by designing a more precise cost model for verification.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== CONTACT ===== -->
-<section id="contact" class="section section-dark">
-  <div class="container">
-    <div class="section-header">
-      <span class="section-tag">$ ssh george@nadejde.dev</span>
-      <h2 class="section-title">Get In Touch</h2>
-    </div>
-    <div class="contact-grid">
-      <div class="contact-info">
-        <p class="contact-intro">I'm actively looking for new opportunities in cyber security. Whether you have a position, a project, or just want to connect — my inbox is always open.</p>
-        <div class="contact-links">
-          <a href="mailto:george.nadejde@hotmail.com" class="contact-link">
-            <span class="contact-link-icon">📧</span>
-            <div>
-              <span class="contact-link-label">Email</span>
-              <span class="contact-link-val">george.nadejde@hotmail.com</span>
-            </div>
-          </a>
-          <a href="https://linkedin.com/in/george-nadejde" target="_blank" class="contact-link">
-            <span class="contact-link-icon">💼</span>
-            <div>
-              <span class="contact-link-label">LinkedIn</span>
-              <span class="contact-link-val">linkedin.com/in/george-nadejde</span>
-            </div>
-          </a>
-          <a href="https://github.com/georgenadejde" target="_blank" class="contact-link">
-            <span class="contact-link-icon">🐙</span>
-            <div>
-              <span class="contact-link-label">GitHub</span>
-              <span class="contact-link-val">github.com/georgenadejde</span>
-            </div>
-          </a>
-        </div>
-      </div>
-      <div class="contact-terminal">
-        <div class="terminal-bar">
-          <span class="dot dot-red"></span>
-          <span class="dot dot-yellow"></span>
-          <span class="dot dot-green"></span>
-          <span class="terminal-title">send_message.sh</span>
-        </div>
-        <form class="contact-form" id="contactForm" action="https://formspree.io/f/mnjodbwo" method="POST">
-          <div class="form-group">
-            <label class="form-label">$ name:</label>
-            <input type="text" name="name" class="form-input" placeholder="$(whoami)" required />
-          </div>
-          <div class="form-group">
-            <label class="form-label">$ email:</label>
-            <input type="email" name="email" class="form-input" placeholder="root@localhost.com" required />
-          </div>
-          <div class="form-group">
-            <label class="form-label">$ subject:</label>
-            <input type="text" name="subject" class="form-input" placeholder="--priority=CRITICAL" required />
-          </div>
-          <div class="form-group">
-            <label class="form-label">$ message:</label>
-            <textarea name="message" class="form-input form-textarea" placeholder="GET /hire-me HTTP/1.1..." rows="4" required></textarea>
-          </div>
-          <button type="submit" class="btn-primary form-submit">
-            <span>./send_message --verbose </span>
-          </button>
-        </form>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== FOOTER ===== -->
-<footer id="footer">
-  <div class="footer-inner">
-    <p class="footer-text">
-      <span class="prompt">george@kali:~$</span> echo "Designed & built by George Nădejde · 2026"
-    </p>
-    <div class="footer-links">
-      <a href="https://github.com/georgenadejde" target="_blank">GitHub</a>
-      <a href="https://linkedin.com/in/george-nadejde" target="_blank">LinkedIn</a>
-      <a href="mailto:george.nadejde@hotmail.com">Email</a>
-    </div>
-  </div>
-</footer>
 
 <script src="js/main.js"></script>
 </body>
