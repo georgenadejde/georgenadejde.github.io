@@ -10,6 +10,10 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600&family=IBM+Plex+Sans:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
 <!-- flag 1 of 3: RkxBR3t2aWV3X3NvdXJjZV9pc19yZWNvbn0= -->
 <link rel="stylesheet" href="css/style.css">
+<script>
+  // theme: dark by default; "light" turns the windows you read to warm paper. Shared with /tryhackme and /bandit (same origin, same key)
+  try { if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch (e) {}
+</script>
 </head>
 <body>
 
@@ -27,6 +31,7 @@
       <li><a href="#chains" data-for="chains">writeups</a></li>
       <li><a href="#contact" data-for="contact">contact</a></li>
     </ul>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false">light mode</button>
   </div>
   <i class="pgline" aria-hidden="true"></i>
 </nav>
