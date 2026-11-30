@@ -411,3 +411,14 @@ function checkWins() {
 })();
 if (document.fonts) document.fonts.ready.then(function () { traceP = -1; sizeTrack(); request(); });
 sizeTrack(); frame();
+
+(() => {
+  const d = document.documentElement, b = document.getElementById('themeToggle');
+  const label = () => { const l = d.dataset.theme === 'light'; b.textContent = l ? 'dark mode' : 'light mode'; b.setAttribute('aria-pressed', l); };
+  b.addEventListener('click', () => {
+    if (d.dataset.theme === 'light') delete d.dataset.theme; else d.dataset.theme = 'light';
+    try { localStorage.setItem('theme', d.dataset.theme || 'dark'); } catch (e) {}
+    label();
+  });
+  label();
+})();
