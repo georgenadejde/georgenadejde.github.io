@@ -318,7 +318,7 @@ function checkWins() {
     cat: function (a) {
       var f = (a[0] || '').replace(/^\.\//, '');
       if (!f) return print('<span class="er">cat: which file?</span>');
-      if (f === 'cv.pdf') return print('cv.pdf is being updated. Until then, find me on <a href="https://linkedin.com/in/george-nadejde" target="_blank" rel="noopener">LinkedIn</a>.');
+      if (f === 'cv.pdf') { print('opening <a href="cv.pdf" target="_blank" rel="noopener">cv.pdf</a> in a new tab'); window.open('cv.pdf', '_blank', 'noopener'); return; }
       if (f === 'links' || f === 'links/') return print('<span class="er">cat: links/: Is a directory</span>, try ls links');
       if (f === 'flag.txt') return print('<span class="er">cat: flag.txt: Permission denied</span>, nice try. type ctf for hints');
       if (files[f]) return print(esc(files[f]));
@@ -402,7 +402,6 @@ function checkWins() {
     if (e.key === 'ArrowDown' && hist.length && !mode) { hi = Math.min(hist.length, hi + 1); input.value = hist[hi] || ''; e.preventDefault(); }
   });
   document.querySelectorAll('.sugg button').forEach(function (b) { b.addEventListener('click', function () { if (mode) { mode = null; prompt('george@kali:~$'); } run(b.dataset.c); input.focus({ preventScroll: true }); }); });
-  document.getElementById('cvbtn').addEventListener('click', function () { run('cat cv.pdf'); });
   print('Welcome. Type <span class="w">help</span>, or <span class="w">./contact.sh</span> to write to me.' + (score() ? '\nctf progress: ' + score() + '/3' : ''));
 })();
 
